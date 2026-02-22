@@ -1,12 +1,40 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { LoveService } from './love.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  standalone: true,
+  imports: [FormsModule, CommonModule],
+  templateUrl: './app.component.html'
 })
 export class AppComponent {
-  title = 'love-calculator-ui';
+
+  firstName = '';
+  secondName = '';
+  percentage: number | null = null;
+  message = '';
+
+  constructor(private loveService: LoveService) {}
+
+  submit() {
+    // Fake percentage for now (since external API call not implemented)
+    this.percentage = Math.floor(Math.random() * 101);
+
+    const payload = {
+      first_name: this.firstName,
+      second_name: this.secondName,
+      percentage: this.percentage
+    };
+
+    this.loveService.saveLoveResult(payload).subscribe({
+      next: () => {
+        this.message = `Compatibility: ${this.percentage}% ❤️`;
+      },
+      error: () => {
+        this.message = 'Something went wrong.';
+      }
+    });
+  }
 }
