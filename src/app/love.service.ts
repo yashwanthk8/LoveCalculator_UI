@@ -5,8 +5,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class LoveService {
-
-  private apiUrl = 'https://lovecalculator-api-k5if.onrender.com';
+  private apiUrl = 'https://lovecalculator-api-k5if.onrender.com/love_results';
 
   constructor(private http: HttpClient) {}
 
